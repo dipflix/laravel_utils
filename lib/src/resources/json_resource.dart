@@ -24,6 +24,7 @@ extension JsonMapExtensions on JsonMap {
     final value = this[key];
     if (value == null) return null;
     if (value is int) return value;
+    if (value is num) return value.toInt();
     return int.tryParse(value.toString());
   }
 
